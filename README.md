@@ -36,3 +36,4 @@ Acesse `/admin/login` com `ADMIN_EMAIL` e `ADMIN_PASSWORD` definidos no `.env`. 
 - O valor da cobrança vem do registro salvo no banco; o navegador não envia nem altera o valor.
 - A área administrativa usa cookie HttpOnly e sessão assinada.
 - Configure HTTPS em produção.
+# ajuda-online
