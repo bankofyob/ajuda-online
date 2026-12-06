@@ -21,7 +21,9 @@ export async function createPixPayment(input: {
     cache: "no-store"
   });
   const data = await response.json();
-  if (!response.ok) throw new Error(data?.message || "Falha ao criar pagamento no Mercado Pago.");
+  if (!response.ok) {
+  console.error("Erro Mercado Pago:", response.status, data);
+  throw new Error(data?.message || "Falha ao criar pagamento no Mercado Pago.");}
   return data;
 }
 export async function getPayment(paymentId: string) {
