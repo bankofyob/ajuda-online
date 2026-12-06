@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Charge {
+  id                 String   @id @default(cuid())
+  token              String   @unique
+  amountCents        Int
+  description        String
+  status             String   @default("pending")
+  mercadoPagoId      String?  @unique
+  pixQrCode          String?
+  pixQrCodeBase64    String?
+  pixTicketUrl       String?
+  payerEmail         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
